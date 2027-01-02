@@ -37,6 +37,24 @@ else()
     find_package(gz-transport NAMES gz-transport13)
 endif()
 
+# The gz submodule is PX4's public model repository. Our own models and worlds are kept in
+# Tools/simulation/formic_gz and linked into the submodule, where PX4 and Gazebo look for them.
+if(EXISTS ${PX4_SOURCE_DIR}/Tools/simulation/gz/models)
+	file(GLOB formic_gz_files RELATIVE ${PX4_SOURCE_DIR}/Tools/simulation/formic_gz
+		${PX4_SOURCE_DIR}/Tools/simulation/formic_gz/models/*
+		${PX4_SOURCE_DIR}/Tools/simulation/formic_gz/worlds/*.sdf
+	)
+
+	foreach(formic_gz_file IN LISTS formic_gz_files)
+		if(NOT EXISTS ${PX4_SOURCE_DIR}/Tools/simulation/gz/${formic_gz_file})
+			execute_process(COMMAND ${CMAKE_COMMAND} -E create_symlink
+				../../formic_gz/${formic_gz_file}
+				${PX4_SOURCE_DIR}/Tools/simulation/gz/${formic_gz_file}
+			)
+		endif()
+	endforeach()
+endif()
+
 file(GLOB gz_worlds ${PX4_SOURCE_DIR}/Tools/simulation/gz/worlds/*.sdf)
 file(GLOB gz_airframes ${PX4_SOURCE_DIR}/ROMFS/px4fmu_common/init.d-posix/airframes/*_gz_*)
 

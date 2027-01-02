@@ -1,0 +1,558 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  APEX HD 7 camera drone, 7 inch quad X. Started from x500 / x500_base.
+  Frame: x forward, y left, z up. Origin = center of the 4 motors, on the arm top.
+
+  Every number has a mark:
+    [CAD]      from the CAD model
+    [calibration]  from the camera / IMU calibration files of the drones
+    [log]      calculated from flight logs (main log: 2026-12-27, log_0_2026-12-27-11-03-28)
+    [guess]    not measured yet
+  Numbers marked [log*] also depend on the takeoff weight, which is 2.0 kg for now (told by the drone builder, not weighed).
+  If the weight changes: motorConstant and all masses and inertias change with it.
+-->
+<sdf version='1.9'>
+  <model name='apex7'>
+    <pose>0 0 0.075 0 0 0</pose>
+    <self_collide>false</self_collide>
+    <static>false</static>
+    <link name="base_link">
+      <inertial>
+        <!-- x: [log] motor balance in hover + [CAD] motor positions. y: 0. z: [guess] from parts -->
+        <pose>-0.011 0 0.0155 0 0 0</pose>
+        <!-- [builder] 2.0 kg takeoff weight minus 4 props of 9 g [guess] -->
+        <mass>1.964</mass>
+        <!-- [guess] from the part list; the logs give similar values -->
+        <inertia>
+          <ixx>0.00728</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00892</iyy>
+          <iyz>0</iyz>
+          <izz>0.01221</izz>
+        </inertia>
+      </inertial>
+      <gravity>true</gravity>
+      <velocity_decay />
+      <!-- [CAD] the 3D design of the drone with the camera ring (simplified mesh).
+           Added by hand: ESC and flight controller (center, ESC below, sizes are [guess]),
+           FPV camera (front slots of the plates) and its video transmitter (rear holes of the middle plate), sizes from the maker.
+           The place of the 2 antennas is a [guess]. The original 3D design shows the ESC at the rear, which is not right. -->
+      <visual name="body_visual">
+        <geometry><mesh><uri>model://apex7/meshes/body.glb</uri></mesh></geometry>
+      </visual>
+      <!-- [CAD] simple boxes around the 3D design. Lowest point (rear foot) is 70 mm under the arm top -->
+      <collision name="frame_collision">
+        <pose>0 0 0.01 0 0 0</pose>
+        <geometry><box><size>0.22 0.286 0.03</size></box></geometry>
+        <surface>
+          <contact><ode><min_depth>0.001</min_depth><max_vel>0</max_vel></ode></contact>
+          <friction><ode /></friction>
+        </surface>
+      </collision>
+      <collision name="battery_collision">
+        <pose>-0.002 0 0.045 0 0 0</pose>
+        <geometry><box><size>0.14 0.046 0.042</size></box></geometry>
+        <surface>
+          <contact><ode><min_depth>0.001</min_depth><max_vel>0</max_vel></ode></contact>
+          <friction><ode /></friction>
+        </surface>
+      </collision>
+      <collision name="ring_collision">
+        <pose>-0.0135 0 -0.0385 0 0 0</pose>
+        <geometry><box><size>0.21 0.136 0.064</size></box></geometry>
+        <surface>
+          <contact><ode><min_depth>0.001</min_depth><max_vel>0</max_vel></ode></contact>
+          <friction><ode /></friction>
+        </surface>
+      </collision>
+      <!-- Flight controller place. It sits in the center, on top of the ESC and under the battery (told by the drone builder).
+           The 4 center screws of the middle plate are at the same place [CAD].
+           x, y: [calibration] ring IMU to flight controller, middle value of 16 drones that agree (spread 4 mm); the main flight log also says center.
+           z: [guess] calibration says 22 mm (not exact), but the space between the plates ends at 22 mm, so 18 mm is used.
+           EKF2_IMU_POS_X/Y/Z stay 0, like on the real drones. -->
+      <sensor name="air_pressure_sensor" type="air_pressure">
+        <pose>0.004 -0.006 0.018 0 0 0</pose>
+        <gz_frame_id>base_link</gz_frame_id>
+        <always_on>1</always_on>
+        <update_rate>50</update_rate>
+        <air_pressure>
+          <!-- Noise modeled after BMP390 -->
+          <pressure>
+            <noise type="gaussian">
+              <mean>0</mean>
+              <stddev>3</stddev>
+            </noise>
+          </pressure>
+        </air_pressure>
+      </sensor>
+      <sensor name="magnetometer_sensor" type="magnetometer">
+        <pose>0.004 -0.006 0.018 0 0 0</pose>
+        <gz_frame_id>base_link</gz_frame_id>
+        <always_on>1</always_on>
+        <update_rate>100</update_rate>
+        <magnetometer>
+          <!-- TODO: update to fix units and coordinate system when we move past Harmonic -->
+          <!-- See https://github.com/gazebosim/gz-sim/pull/2460 -->
+          <!-- 3mgauss RMS: NOTE: noise is in tesla but sensor reports data in gauss -->
+          <!-- Noise modeled after IIS2MDC -->
+          <x>
+            <noise type="gaussian">
+              <stddev>0.0001</stddev>
+            </noise>
+          </x>
+          <y>
+            <noise type="gaussian">
+              <stddev>0.0001</stddev>
+            </noise>
+          </y>
+          <z>
+            <noise type="gaussian">
+              <stddev>0.0001</stddev>
+            </noise>
+          </z>
+        </magnetometer>
+      </sensor>
+      <sensor name="imu_sensor" type="imu">
+        <pose>0.004 -0.006 0.018 0 0 0</pose>
+        <gz_frame_id>base_link</gz_frame_id>
+        <always_on>1</always_on>
+        <update_rate>250</update_rate>
+        <imu>
+          <angular_velocity>
+            <!-- Noise modeled after IIM42653 -->
+            <!-- 0.05 deg/s converted to rad/s -->
+            <x>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.0008726646</stddev>
+              </noise>
+            </x>
+            <y>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.0008726646</stddev>
+              </noise>
+            </y>
+            <z>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.0008726646</stddev>
+              </noise>
+            </z>
+          </angular_velocity>
+          <linear_acceleration>
+            <!-- Noise modeled after IIM42653 -->
+            <!-- X & Y axis: 0.65 mg-rms converted to m/ss -->
+            <x>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.00637</stddev>
+              </noise>
+            </x>
+            <y>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.00637</stddev>
+              </noise>
+            </y>
+            <!-- Z axis: 0.70 mg-rms converted to m/ss-->
+            <z>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.00686</stddev>
+              </noise>
+            </z>
+          </linear_acceleration>
+        </imu>
+      </sensor>
+      <sensor name="navsat_sensor" type="navsat">
+        <gz_frame_id>base_link</gz_frame_id>
+        <always_on>1</always_on>
+        <update_rate>30</update_rate>
+      </sensor>
+      <!-- Cameras cam0 - cam3 (ring, 1280 x 800) and cam4 (looks down, 1920 x 1200): monochrome, 20 Hz, all at the same time.
+           [calibration] place, direction, focal length and image center, from the calibration file of the 2026-12-27 drone.
+           The ring images are upside down, like the images of the real drone. In cam4, up is the front of the drone. No lens distortion (in the real one it is under 4 pixels).
+           The sensors render in color (image_color). The MonoCameraSystem plugin below makes the monochrome
+           images from them: apex7/cam0/image ... apex7/cam4/image -->
+      <sensor name="cam0" type="camera">
+        <pose>-0.0924 -0.0469 -0.0335 -3.12803 0.27304 -2.55674</pose>
+        <topic>apex7/cam0/image_color</topic>
+        <always_on>1</always_on>
+        <update_rate>20</update_rate>
+        <camera>
+          <horizontal_fov>1.21994</horizontal_fov>
+          <image>
+            <width>1280</width>
+            <height>800</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.02</near>
+            <far>500</far>
+          </clip>
+          <lens>
+            <intrinsics>
+              <fx>915.759</fx>
+              <fy>915.923</fy>
+              <cx>666.355</cx>
+              <cy>427.217</cy>
+              <s>0</s>
+            </intrinsics>
+          </lens>
+        </camera>
+      </sensor>
+      <sensor name="cam1" type="camera">
+        <pose>-0.0934 0.0468 -0.0335 3.10031 0.26764 2.61411</pose>
+        <topic>apex7/cam1/image_color</topic>
+        <always_on>1</always_on>
+        <update_rate>20</update_rate>
+        <camera>
+          <horizontal_fov>1.22834</horizontal_fov>
+          <image>
+            <width>1280</width>
+            <height>800</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.02</near>
+            <far>500</far>
+          </clip>
+          <lens>
+            <intrinsics>
+              <fx>907.616</fx>
+              <fy>907.300</fy>
+              <cx>637.089</cx>
+              <cy>401.385</cy>
+              <s>0</s>
+            </intrinsics>
+          </lens>
+        </camera>
+      </sensor>
+      <sensor name="cam2" type="camera">
+        <pose>0.0014 0.0670 -0.0324 3.09879 0.33021 1.57013</pose>
+        <topic>apex7/cam2/image_color</topic>
+        <always_on>1</always_on>
+        <update_rate>20</update_rate>
+        <camera>
+          <horizontal_fov>1.22286</horizontal_fov>
+          <image>
+            <width>1280</width>
+            <height>800</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.02</near>
+            <far>500</far>
+          </clip>
+          <lens>
+            <intrinsics>
+              <fx>912.919</fx>
+              <fy>912.789</fy>
+              <cx>626.662</cx>
+              <cy>398.914</cy>
+              <s>0</s>
+            </intrinsics>
+          </lens>
+        </camera>
+      </sensor>
+      <sensor name="cam3" type="camera">
+        <pose>-0.0007 -0.0722 -0.0284 -3.05728 0.03968 -1.58576</pose>
+        <topic>apex7/cam3/image_color</topic>
+        <always_on>1</always_on>
+        <update_rate>20</update_rate>
+        <camera>
+          <horizontal_fov>1.22972</horizontal_fov>
+          <image>
+            <width>1280</width>
+            <height>800</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.02</near>
+            <far>500</far>
+          </clip>
+          <lens>
+            <intrinsics>
+              <fx>906.287</fx>
+              <fy>906.299</fy>
+              <cx>625.817</cx>
+              <cy>390.792</cy>
+              <s>0</s>
+            </intrinsics>
+          </lens>
+        </camera>
+      </sensor>
+      <sensor name="cam4" type="camera">
+        <pose>0.0617 0.0012 -0.0509 0.17770 1.52729 0.17840</pose>
+        <topic>apex7/cam4/image_color</topic>
+        <always_on>1</always_on>
+        <update_rate>20</update_rate>
+        <camera>
+          <horizontal_fov>1.40585</horizontal_fov>
+          <image>
+            <width>1920</width>
+            <height>1200</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.02</near>
+            <far>500</far>
+          </clip>
+          <lens>
+            <intrinsics>
+              <fx>1133.014</fx>
+              <fy>1132.431</fy>
+              <cx>958.669</cx>
+              <cy>609.064</cy>
+              <s>0</s>
+            </intrinsics>
+          </lens>
+        </camera>
+      </sensor>
+      <!-- FPV camera (Walksnail Avatar HD Pro): color, 160 deg lens [maker data, taken as the diagonal].
+           Place [CAD], tilt 0 deg [guess]. PX4 sends this image as video to QGroundControl. -->
+      <sensor name="fpv_camera" type="wideanglecamera">
+        <pose>0.0785 0 0.00825 0 0 0</pose>
+        <always_on>1</always_on>
+        <update_rate>30</update_rate>
+        <camera>
+          <horizontal_fov>2.4339</horizontal_fov>
+          <image>
+            <width>1280</width>
+            <height>720</height>
+          </image>
+          <clip>
+            <near>0.01</near>
+            <far>1000</far>
+          </clip>
+          <lens>
+            <type>equidistant</type>
+            <scale_to_hfov>true</scale_to_hfov>
+            <cutoff_angle>1.5707</cutoff_angle>
+            <env_texture_size>1024</env_texture_size>
+          </lens>
+        </camera>
+      </sensor>
+    </link>
+    <link name="rotor_0">
+      <gravity>true</gravity>
+      <self_collide>false</self_collide>
+      <velocity_decay />
+      <!-- [CAD] motor position and prop plane -->
+      <pose>0.0931 -0.1265 0.025 0 0 0</pose>
+      <inertial>
+        <mass>0.009</mass>
+        <inertia>
+          <!-- izz = 10 x 2.256e-05 kg m2 [log*]. Factor 10 = rotorVelocitySlowdownSim, so the yaw kick from motor acceleration is real size -->
+          <ixx>0.000115056</ixx>
+          <iyy>0.000115056</iyy>
+          <izz>0.0002256</izz>
+        </inertia>
+      </inertial>
+      <visual name="prop_visual">
+        <geometry><mesh><uri>model://apex7/meshes/prop_ccw.glb</uri></mesh></geometry>
+      </visual>
+    </link>
+    <joint name="rotor_0_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_0</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_1">
+      <gravity>true</gravity>
+      <self_collide>false</self_collide>
+      <velocity_decay />
+      <!-- [CAD] motor position and prop plane -->
+      <pose>-0.0931 0.1265 0.025 0 0 0</pose>
+      <inertial>
+        <mass>0.009</mass>
+        <inertia>
+          <!-- izz = 10 x 2.256e-05 kg m2 [log*]. Factor 10 = rotorVelocitySlowdownSim, so the yaw kick from motor acceleration is real size -->
+          <ixx>0.000115056</ixx>
+          <iyy>0.000115056</iyy>
+          <izz>0.0002256</izz>
+        </inertia>
+      </inertial>
+      <visual name="prop_visual">
+        <geometry><mesh><uri>model://apex7/meshes/prop_ccw.glb</uri></mesh></geometry>
+      </visual>
+    </link>
+    <joint name="rotor_1_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_2">
+      <gravity>true</gravity>
+      <self_collide>false</self_collide>
+      <velocity_decay />
+      <!-- [CAD] motor position and prop plane -->
+      <pose>0.0931 0.1265 0.025 0 0 0</pose>
+      <inertial>
+        <mass>0.009</mass>
+        <inertia>
+          <!-- izz = 10 x 2.256e-05 kg m2 [log*]. Factor 10 = rotorVelocitySlowdownSim, so the yaw kick from motor acceleration is real size -->
+          <ixx>0.000115056</ixx>
+          <iyy>0.000115056</iyy>
+          <izz>0.0002256</izz>
+        </inertia>
+      </inertial>
+      <visual name="prop_visual">
+        <geometry><mesh><uri>model://apex7/meshes/prop_cw.glb</uri></mesh></geometry>
+      </visual>
+    </link>
+    <joint name="rotor_2_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_3">
+      <gravity>true</gravity>
+      <self_collide>false</self_collide>
+      <velocity_decay />
+      <!-- [CAD] motor position and prop plane -->
+      <pose>-0.0931 -0.1265 0.025 0 0 0</pose>
+      <inertial>
+        <mass>0.009</mass>
+        <inertia>
+          <!-- izz = 10 x 2.256e-05 kg m2 [log*]. Factor 10 = rotorVelocitySlowdownSim, so the yaw kick from motor acceleration is real size -->
+          <ixx>0.000115056</ixx>
+          <iyy>0.000115056</iyy>
+          <izz>0.0002256</izz>
+        </inertia>
+      </inertial>
+      <visual name="prop_visual">
+        <geometry><mesh><uri>model://apex7/meshes/prop_cw.glb</uri></mesh></geometry>
+      </visual>
+    </link>
+    <joint name="rotor_3_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <!-- Motor values, same for all 4 motors:
+         timeConstantUp/Down  [log]   0.025 / 0.035 s
+         maxRotVelocity       [guess] 2515 rad/s, straight line from the log throttle range up to 100 %. Not measured
+         motorConstant        [log*]  5.33e-06 N/(rad/s)^2, from hover
+         momentConstant       [log*]  0.018 m, from yaw motion; also depends on the yaw inertia
+         rotorDragCoefficient [log*]  4.72e-05, from tilt and speed
+         rollingMoment        [guess] x500 value -->
+    <plugin filename="gz-sim-multicopter-motor-model-system"
+      name="gz::sim::systems::MulticopterMotorModel">
+      <jointName>rotor_0_joint</jointName>
+      <linkName>rotor_0</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.025</timeConstantUp>
+      <timeConstantDown>0.035</timeConstantDown>
+      <maxRotVelocity>2515</maxRotVelocity>
+      <motorConstant>5.333e-06</motorConstant>
+      <momentConstant>0.018</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>0</motorNumber>
+      <rotorDragCoefficient>4.718e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin filename="gz-sim-multicopter-motor-model-system"
+      name="gz::sim::systems::MulticopterMotorModel">
+      <jointName>rotor_1_joint</jointName>
+      <linkName>rotor_1</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.025</timeConstantUp>
+      <timeConstantDown>0.035</timeConstantDown>
+      <maxRotVelocity>2515</maxRotVelocity>
+      <motorConstant>5.333e-06</motorConstant>
+      <momentConstant>0.018</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>1</motorNumber>
+      <rotorDragCoefficient>4.718e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin filename="gz-sim-multicopter-motor-model-system"
+      name="gz::sim::systems::MulticopterMotorModel">
+      <jointName>rotor_2_joint</jointName>
+      <linkName>rotor_2</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.025</timeConstantUp>
+      <timeConstantDown>0.035</timeConstantDown>
+      <maxRotVelocity>2515</maxRotVelocity>
+      <motorConstant>5.333e-06</motorConstant>
+      <momentConstant>0.018</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>2</motorNumber>
+      <rotorDragCoefficient>4.718e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin filename="gz-sim-multicopter-motor-model-system"
+      name="gz::sim::systems::MulticopterMotorModel">
+      <jointName>rotor_3_joint</jointName>
+      <linkName>rotor_3</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.025</timeConstantUp>
+      <timeConstantDown>0.035</timeConstantDown>
+      <maxRotVelocity>2515</maxRotVelocity>
+      <motorConstant>5.333e-06</motorConstant>
+      <momentConstant>0.018</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>3</motorNumber>
+      <rotorDragCoefficient>4.718e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin filename="libMonoCameraSystem.so" name="custom::MonoCameraSystem">
+      <camera>apex7/cam0</camera>
+      <camera>apex7/cam1</camera>
+      <camera>apex7/cam2</camera>
+      <camera>apex7/cam3</camera>
+      <camera>apex7/cam4</camera>
+    </plugin>
+  </model>
+</sdf>

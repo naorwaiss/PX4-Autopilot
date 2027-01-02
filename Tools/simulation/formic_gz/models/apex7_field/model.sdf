@@ -1,0 +1,726 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="apex7_field">
+    <static>true</static>
+    <link name="link">
+      <visual name="ground">
+        <geometry><plane><normal>0 0 1</normal><size>500.0 500.0</size></plane></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+          <pbr><metal>
+            <albedo_map>model://apex7_field/materials/textures/field.png</albedo_map>
+            <metalness>0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <visual name="far_ground">
+        <pose>0 0 -0.2 0 0 0</pose>
+        <geometry><plane><normal>0 0 1</normal><size>4000 4000</size></plane></geometry>
+        <material><ambient>0.35 0.36 0.3 1</ambient><diffuse>0.35 0.36 0.3 1</diffuse></material>
+      </visual>
+      <visual name="building0">
+        <pose>97.55 -160.23 6.52 0 0 2.315</pose>
+        <geometry><box><size>6.42 7.92 13.04</size></box></geometry>
+        <material><ambient>0.65 0.63 0.47 1</ambient><diffuse>0.65 0.63 0.47 1</diffuse></material>
+      </visual>
+      <visual name="building1">
+        <pose>-76.67 1.72 2.61 0 0 0.955</pose>
+        <geometry><box><size>8.75 8.94 5.21</size></box></geometry>
+        <material><ambient>0.81 0.81 0.78 1</ambient><diffuse>0.81 0.81 0.78 1</diffuse></material>
+      </visual>
+      <visual name="building2">
+        <pose>173.97 -41.91 5.88 0 0 1.619</pose>
+        <geometry><box><size>8.68 11.50 11.75</size></box></geometry>
+        <material><ambient>0.82 0.81 0.74 1</ambient><diffuse>0.82 0.81 0.74 1</diffuse></material>
+      </visual>
+      <visual name="building3">
+        <pose>173.46 -72.24 1.97 0 0 0.003</pose>
+        <geometry><box><size>6.27 7.65 3.94</size></box></geometry>
+        <material><ambient>0.41 0.35 0.30 1</ambient><diffuse>0.41 0.35 0.30 1</diffuse></material>
+      </visual>
+      <visual name="building4">
+        <pose>-75.29 48.71 2.48 0 0 2.918</pose>
+        <geometry><box><size>11.64 13.85 4.95</size></box></geometry>
+        <material><ambient>0.79 0.69 0.64 1</ambient><diffuse>0.79 0.69 0.64 1</diffuse></material>
+      </visual>
+      <visual name="building5">
+        <pose>-124.33 -53.77 8.54 0 0 0.444</pose>
+        <geometry><box><size>10.20 10.95 17.09</size></box></geometry>
+        <material><ambient>0.55 0.46 0.45 1</ambient><diffuse>0.55 0.46 0.45 1</diffuse></material>
+      </visual>
+      <visual name="building6">
+        <pose>-119.23 141.17 2.86 0 0 0.945</pose>
+        <geometry><box><size>11.27 11.16 5.73</size></box></geometry>
+        <material><ambient>0.78 0.71 0.76 1</ambient><diffuse>0.78 0.71 0.76 1</diffuse></material>
+      </visual>
+      <visual name="building7">
+        <pose>124.41 -7.48 7.03 0 0 1.850</pose>
+        <geometry><box><size>7.83 12.85 14.06</size></box></geometry>
+        <material><ambient>0.20 0.18 0.15 1</ambient><diffuse>0.20 0.18 0.15 1</diffuse></material>
+      </visual>
+      <visual name="building8">
+        <pose>-51.18 -81.18 2.27 0 0 1.157</pose>
+        <geometry><box><size>8.24 8.44 4.54</size></box></geometry>
+        <material><ambient>0.77 0.65 0.60 1</ambient><diffuse>0.77 0.65 0.60 1</diffuse></material>
+      </visual>
+      <visual name="building9">
+        <pose>21.52 69.95 6.98 0 0 1.637</pose>
+        <geometry><box><size>5.58 7.47 13.95</size></box></geometry>
+        <material><ambient>0.48 0.46 0.36 1</ambient><diffuse>0.48 0.46 0.36 1</diffuse></material>
+      </visual>
+      <visual name="building10">
+        <pose>-215.30 -25.42 5.88 0 0 1.711</pose>
+        <geometry><box><size>12.08 6.56 11.75</size></box></geometry>
+        <material><ambient>0.22 0.20 0.17 1</ambient><diffuse>0.22 0.20 0.17 1</diffuse></material>
+      </visual>
+      <visual name="building11">
+        <pose>100.21 75.95 2.13 0 0 2.249</pose>
+        <geometry><box><size>7.57 7.91 4.27</size></box></geometry>
+        <material><ambient>0.78 0.62 0.60 1</ambient><diffuse>0.78 0.62 0.60 1</diffuse></material>
+      </visual>
+      <visual name="building12">
+        <pose>112.26 194.24 5.85 0 0 3.074</pose>
+        <geometry><box><size>8.65 5.59 11.70</size></box></geometry>
+        <material><ambient>0.33 0.29 0.23 1</ambient><diffuse>0.33 0.29 0.23 1</diffuse></material>
+      </visual>
+      <visual name="building13">
+        <pose>17.08 -49.79 6.62 0 0 0.276</pose>
+        <geometry><box><size>13.53 12.69 13.25</size></box></geometry>
+        <material><ambient>0.84 0.79 0.79 1</ambient><diffuse>0.84 0.79 0.79 1</diffuse></material>
+      </visual>
+      <visual name="building14">
+        <pose>77.55 -32.40 8.03 0 0 1.403</pose>
+        <geometry><box><size>13.12 13.11 16.06</size></box></geometry>
+        <material><ambient>0.68 0.66 0.52 1</ambient><diffuse>0.68 0.66 0.52 1</diffuse></material>
+      </visual>
+      <visual name="building15">
+        <pose>5.68 192.12 5.40 0 0 0.860</pose>
+        <geometry><box><size>8.68 4.60 10.80</size></box></geometry>
+        <material><ambient>0.82 0.77 0.78 1</ambient><diffuse>0.82 0.77 0.78 1</diffuse></material>
+      </visual>
+      <visual name="building16">
+        <pose>-76.91 136.56 4.82 0 0 0.930</pose>
+        <geometry><box><size>12.97 7.09 9.64</size></box></geometry>
+        <material><ambient>0.83 0.77 0.74 1</ambient><diffuse>0.83 0.77 0.74 1</diffuse></material>
+      </visual>
+      <visual name="building17">
+        <pose>-105.77 -12.64 4.33 0 0 0.375</pose>
+        <geometry><box><size>4.98 5.33 8.65</size></box></geometry>
+        <material><ambient>0.39 0.32 0.31 1</ambient><diffuse>0.39 0.32 0.31 1</diffuse></material>
+      </visual>
+      <visual name="building18">
+        <pose>-48.69 62.06 3.76 0 0 1.191</pose>
+        <geometry><box><size>8.52 11.96 7.52</size></box></geometry>
+        <material><ambient>0.80 0.65 0.64 1</ambient><diffuse>0.80 0.65 0.64 1</diffuse></material>
+      </visual>
+      <visual name="building19">
+        <pose>33.37 213.47 4.17 0 0 2.988</pose>
+        <geometry><box><size>6.99 5.68 8.33</size></box></geometry>
+        <material><ambient>0.54 0.51 0.41 1</ambient><diffuse>0.54 0.51 0.41 1</diffuse></material>
+      </visual>
+      <visual name="building20">
+        <pose>-66.65 -147.34 4.57 0 0 2.655</pose>
+        <geometry><box><size>4.42 6.22 9.14</size></box></geometry>
+        <material><ambient>0.55 0.54 0.55 1</ambient><diffuse>0.55 0.54 0.55 1</diffuse></material>
+      </visual>
+      <visual name="building21">
+        <pose>-36.10 -116.97 5.70 0 0 2.969</pose>
+        <geometry><box><size>8.18 5.62 11.40</size></box></geometry>
+        <material><ambient>0.41 0.34 0.32 1</ambient><diffuse>0.41 0.34 0.32 1</diffuse></material>
+      </visual>
+      <visual name="building22">
+        <pose>-66.84 -23.64 8.44 0 0 1.209</pose>
+        <geometry><box><size>5.59 10.51 16.88</size></box></geometry>
+        <material><ambient>0.48 0.48 0.47 1</ambient><diffuse>0.48 0.48 0.47 1</diffuse></material>
+      </visual>
+      <visual name="building23">
+        <pose>-27.37 -80.47 5.91 0 0 1.105</pose>
+        <geometry><box><size>4.23 11.67 11.82</size></box></geometry>
+        <material><ambient>0.45 0.41 0.34 1</ambient><diffuse>0.45 0.41 0.34 1</diffuse></material>
+      </visual>
+      <visual name="building24">
+        <pose>-54.46 -134.80 5.23 0 0 0.734</pose>
+        <geometry><box><size>5.88 10.37 10.45</size></box></geometry>
+        <material><ambient>0.36 0.34 0.30 1</ambient><diffuse>0.36 0.34 0.30 1</diffuse></material>
+      </visual>
+      <visual name="building25">
+        <pose>-98.96 197.71 4.94 0 0 1.942</pose>
+        <geometry><box><size>10.60 12.46 9.88</size></box></geometry>
+        <material><ambient>0.24 0.19 0.21 1</ambient><diffuse>0.24 0.19 0.21 1</diffuse></material>
+      </visual>
+      <visual name="building26">
+        <pose>-25.59 126.80 7.75 0 0 0.261</pose>
+        <geometry><box><size>8.83 11.02 15.51</size></box></geometry>
+        <material><ambient>0.26 0.25 0.25 1</ambient><diffuse>0.26 0.25 0.25 1</diffuse></material>
+      </visual>
+      <visual name="building27">
+        <pose>16.23 -79.52 8.10 0 0 0.014</pose>
+        <geometry><box><size>6.72 11.14 16.20</size></box></geometry>
+        <material><ambient>0.63 0.53 0.59 1</ambient><diffuse>0.63 0.53 0.59 1</diffuse></material>
+      </visual>
+      <visual name="building28">
+        <pose>-70.68 -53.01 7.49 0 0 1.188</pose>
+        <geometry><box><size>7.24 4.99 14.98</size></box></geometry>
+        <material><ambient>0.59 0.53 0.49 1</ambient><diffuse>0.59 0.53 0.49 1</diffuse></material>
+      </visual>
+      <visual name="building29">
+        <pose>0.27 88.16 6.89 0 0 0.167</pose>
+        <geometry><box><size>5.70 7.75 13.78</size></box></geometry>
+        <material><ambient>0.89 0.86 0.88 1</ambient><diffuse>0.89 0.86 0.88 1</diffuse></material>
+      </visual>
+      <visual name="building30">
+        <pose>-69.81 -23.77 7.08 0 0 2.769</pose>
+        <geometry><box><size>4.39 4.76 14.16</size></box></geometry>
+        <material><ambient>0.55 0.48 0.47 1</ambient><diffuse>0.55 0.48 0.47 1</diffuse></material>
+      </visual>
+      <visual name="building31">
+        <pose>-64.24 -186.74 8.15 0 0 1.605</pose>
+        <geometry><box><size>12.93 7.18 16.31</size></box></geometry>
+        <material><ambient>0.69 0.62 0.66 1</ambient><diffuse>0.69 0.62 0.66 1</diffuse></material>
+      </visual>
+      <visual name="building32">
+        <pose>22.94 -95.31 5.59 0 0 1.187</pose>
+        <geometry><box><size>4.14 5.29 11.19</size></box></geometry>
+        <material><ambient>0.40 0.39 0.29 1</ambient><diffuse>0.40 0.39 0.29 1</diffuse></material>
+      </visual>
+      <visual name="building33">
+        <pose>-160.89 -90.32 5.88 0 0 1.509</pose>
+        <geometry><box><size>12.20 6.87 11.77</size></box></geometry>
+        <material><ambient>0.49 0.49 0.47 1</ambient><diffuse>0.49 0.49 0.47 1</diffuse></material>
+      </visual>
+      <visual name="building34">
+        <pose>-2.86 160.58 8.73 0 0 0.036</pose>
+        <geometry><box><size>13.85 10.37 17.46</size></box></geometry>
+        <material><ambient>0.38 0.34 0.27 1</ambient><diffuse>0.38 0.34 0.27 1</diffuse></material>
+      </visual>
+      <visual name="building35">
+        <pose>228.04 -5.42 5.66 0 0 1.519</pose>
+        <geometry><box><size>10.24 7.92 11.32</size></box></geometry>
+        <material><ambient>0.75 0.63 0.69 1</ambient><diffuse>0.75 0.63 0.69 1</diffuse></material>
+      </visual>
+      <visual name="building36">
+        <pose>-176.23 -45.31 8.53 0 0 0.600</pose>
+        <geometry><box><size>7.15 9.79 17.06</size></box></geometry>
+        <material><ambient>0.76 0.66 0.74 1</ambient><diffuse>0.76 0.66 0.74 1</diffuse></material>
+      </visual>
+      <visual name="building37">
+        <pose>162.87 25.93 2.27 0 0 1.038</pose>
+        <geometry><box><size>9.88 9.86 4.54</size></box></geometry>
+        <material><ambient>0.86 0.78 0.77 1</ambient><diffuse>0.86 0.78 0.77 1</diffuse></material>
+      </visual>
+      <visual name="building38">
+        <pose>-148.45 49.10 6.49 0 0 0.642</pose>
+        <geometry><box><size>13.13 12.23 12.98</size></box></geometry>
+        <material><ambient>0.25 0.24 0.25 1</ambient><diffuse>0.25 0.24 0.25 1</diffuse></material>
+      </visual>
+      <visual name="building39">
+        <pose>-163.04 34.96 7.84 0 0 1.505</pose>
+        <geometry><box><size>13.02 6.76 15.69</size></box></geometry>
+        <material><ambient>0.77 0.66 0.77 1</ambient><diffuse>0.77 0.66 0.77 1</diffuse></material>
+      </visual>
+      <visual name="building40">
+        <pose>-99.41 5.20 6.81 0 0 1.579</pose>
+        <geometry><box><size>9.70 8.50 13.62</size></box></geometry>
+        <material><ambient>0.72 0.66 0.55 1</ambient><diffuse>0.72 0.66 0.55 1</diffuse></material>
+      </visual>
+      <visual name="building41">
+        <pose>-200.60 -21.71 7.90 0 0 2.119</pose>
+        <geometry><box><size>7.54 4.91 15.80</size></box></geometry>
+        <material><ambient>0.67 0.63 0.62 1</ambient><diffuse>0.67 0.63 0.62 1</diffuse></material>
+      </visual>
+      <visual name="building42">
+        <pose>-57.38 -13.50 6.81 0 0 2.917</pose>
+        <geometry><box><size>4.03 7.85 13.62</size></box></geometry>
+        <material><ambient>0.85 0.77 0.61 1</ambient><diffuse>0.85 0.77 0.61 1</diffuse></material>
+      </visual>
+      <visual name="building43">
+        <pose>59.75 7.56 3.14 0 0 2.154</pose>
+        <geometry><box><size>8.38 9.48 6.28</size></box></geometry>
+        <material><ambient>0.49 0.46 0.35 1</ambient><diffuse>0.49 0.46 0.35 1</diffuse></material>
+      </visual>
+      <visual name="building44">
+        <pose>-208.58 64.01 3.84 0 0 1.964</pose>
+        <geometry><box><size>10.54 7.54 7.68</size></box></geometry>
+        <material><ambient>0.55 0.49 0.49 1</ambient><diffuse>0.55 0.49 0.49 1</diffuse></material>
+      </visual>
+      <visual name="building45">
+        <pose>-5.78 83.77 4.87 0 0 2.700</pose>
+        <geometry><box><size>4.12 4.29 9.75</size></box></geometry>
+        <material><ambient>0.45 0.39 0.34 1</ambient><diffuse>0.45 0.39 0.34 1</diffuse></material>
+      </visual>
+      <visual name="building46">
+        <pose>-50.65 173.25 6.67 0 0 1.702</pose>
+        <geometry><box><size>13.02 5.43 13.35</size></box></geometry>
+        <material><ambient>0.35 0.31 0.30 1</ambient><diffuse>0.35 0.31 0.30 1</diffuse></material>
+      </visual>
+      <visual name="building47">
+        <pose>-61.66 -0.42 4.64 0 0 2.707</pose>
+        <geometry><box><size>5.09 12.46 9.29</size></box></geometry>
+        <material><ambient>0.71 0.70 0.62 1</ambient><diffuse>0.71 0.70 0.62 1</diffuse></material>
+      </visual>
+      <visual name="building48">
+        <pose>48.59 -91.03 4.30 0 0 1.400</pose>
+        <geometry><box><size>11.07 10.98 8.60</size></box></geometry>
+        <material><ambient>0.29 0.28 0.21 1</ambient><diffuse>0.29 0.28 0.21 1</diffuse></material>
+      </visual>
+      <visual name="building49">
+        <pose>60.79 117.51 6.32 0 0 0.683</pose>
+        <geometry><box><size>6.35 5.75 12.64</size></box></geometry>
+        <material><ambient>0.37 0.35 0.28 1</ambient><diffuse>0.37 0.35 0.28 1</diffuse></material>
+      </visual>
+      <visual name="building50">
+        <pose>1.93 147.80 4.29 0 0 1.809</pose>
+        <geometry><box><size>8.65 13.97 8.58</size></box></geometry>
+        <material><ambient>0.57 0.48 0.45 1</ambient><diffuse>0.57 0.48 0.45 1</diffuse></material>
+      </visual>
+      <visual name="building51">
+        <pose>131.85 -151.49 6.89 0 0 2.271</pose>
+        <geometry><box><size>4.43 8.31 13.79</size></box></geometry>
+        <material><ambient>0.40 0.36 0.39 1</ambient><diffuse>0.40 0.36 0.39 1</diffuse></material>
+      </visual>
+      <visual name="building52">
+        <pose>-217.81 59.41 7.19 0 0 0.616</pose>
+        <geometry><box><size>8.43 7.99 14.39</size></box></geometry>
+        <material><ambient>0.78 0.70 0.72 1</ambient><diffuse>0.78 0.70 0.72 1</diffuse></material>
+      </visual>
+      <visual name="building53">
+        <pose>138.17 46.37 7.15 0 0 2.036</pose>
+        <geometry><box><size>13.57 13.14 14.29</size></box></geometry>
+        <material><ambient>0.78 0.71 0.74 1</ambient><diffuse>0.78 0.71 0.74 1</diffuse></material>
+      </visual>
+      <visual name="building54">
+        <pose>-170.92 148.31 7.58 0 0 1.868</pose>
+        <geometry><box><size>8.59 4.68 15.16</size></box></geometry>
+        <material><ambient>0.73 0.71 0.68 1</ambient><diffuse>0.73 0.71 0.68 1</diffuse></material>
+      </visual>
+      <visual name="building55">
+        <pose>21.63 48.46 3.05 0 0 0.008</pose>
+        <geometry><box><size>5.02 6.85 6.11</size></box></geometry>
+        <material><ambient>0.74 0.72 0.61 1</ambient><diffuse>0.74 0.72 0.61 1</diffuse></material>
+      </visual>
+      <visual name="building56">
+        <pose>-45.97 49.57 2.54 0 0 1.490</pose>
+        <geometry><box><size>10.24 11.58 5.07</size></box></geometry>
+        <material><ambient>0.85 0.79 0.83 1</ambient><diffuse>0.85 0.79 0.83 1</diffuse></material>
+      </visual>
+      <visual name="building57">
+        <pose>137.11 -118.53 3.05 0 0 2.536</pose>
+        <geometry><box><size>6.73 4.50 6.10</size></box></geometry>
+        <material><ambient>0.40 0.33 0.37 1</ambient><diffuse>0.40 0.33 0.37 1</diffuse></material>
+      </visual>
+      <visual name="building58">
+        <pose>-40.61 -43.78 5.52 0 0 1.655</pose>
+        <geometry><box><size>12.71 4.16 11.04</size></box></geometry>
+        <material><ambient>0.60 0.53 0.50 1</ambient><diffuse>0.60 0.53 0.50 1</diffuse></material>
+      </visual>
+      <visual name="building59">
+        <pose>126.35 -1.12 2.12 0 0 0.935</pose>
+        <geometry><box><size>8.22 10.23 4.24</size></box></geometry>
+        <material><ambient>0.57 0.47 0.41 1</ambient><diffuse>0.57 0.47 0.41 1</diffuse></material>
+      </visual>
+      <visual name="building60">
+        <pose>-71.64 88.75 2.57 0 0 1.809</pose>
+        <geometry><box><size>4.66 11.64 5.14</size></box></geometry>
+        <material><ambient>0.50 0.43 0.43 1</ambient><diffuse>0.50 0.43 0.43 1</diffuse></material>
+      </visual>
+      <visual name="building61">
+        <pose>-131.71 -153.90 2.18 0 0 0.753</pose>
+        <geometry><box><size>6.85 6.89 4.36</size></box></geometry>
+        <material><ambient>0.48 0.43 0.39 1</ambient><diffuse>0.48 0.43 0.39 1</diffuse></material>
+      </visual>
+      <visual name="building62">
+        <pose>-219.67 -3.04 3.16 0 0 3.120</pose>
+        <geometry><box><size>6.04 10.48 6.32</size></box></geometry>
+        <material><ambient>0.38 0.34 0.37 1</ambient><diffuse>0.38 0.34 0.37 1</diffuse></material>
+      </visual>
+      <visual name="building63">
+        <pose>81.26 35.12 2.69 0 0 1.233</pose>
+        <geometry><box><size>13.79 6.44 5.39</size></box></geometry>
+        <material><ambient>0.70 0.70 0.56 1</ambient><diffuse>0.70 0.70 0.56 1</diffuse></material>
+      </visual>
+      <visual name="building64">
+        <pose>-41.22 62.32 7.40 0 0 1.225</pose>
+        <geometry><box><size>11.38 11.24 14.80</size></box></geometry>
+        <material><ambient>0.35 0.32 0.27 1</ambient><diffuse>0.35 0.32 0.27 1</diffuse></material>
+      </visual>
+      <visual name="building65">
+        <pose>-37.64 -174.42 4.08 0 0 0.014</pose>
+        <geometry><box><size>5.77 13.51 8.15</size></box></geometry>
+        <material><ambient>0.81 0.68 0.78 1</ambient><diffuse>0.81 0.68 0.78 1</diffuse></material>
+      </visual>
+      <visual name="building66">
+        <pose>34.21 -169.55 6.17 0 0 0.563</pose>
+        <geometry><box><size>11.23 8.89 12.33</size></box></geometry>
+        <material><ambient>0.79 0.66 0.78 1</ambient><diffuse>0.79 0.66 0.78 1</diffuse></material>
+      </visual>
+      <visual name="building67">
+        <pose>-206.96 -62.14 6.88 0 0 2.620</pose>
+        <geometry><box><size>11.31 8.32 13.76</size></box></geometry>
+        <material><ambient>0.67 0.57 0.52 1</ambient><diffuse>0.67 0.57 0.52 1</diffuse></material>
+      </visual>
+      <visual name="building68">
+        <pose>168.04 -132.16 6.44 0 0 2.757</pose>
+        <geometry><box><size>12.82 9.14 12.89</size></box></geometry>
+        <material><ambient>0.84 0.76 0.81 1</ambient><diffuse>0.84 0.76 0.81 1</diffuse></material>
+      </visual>
+      <visual name="building69">
+        <pose>-116.46 23.22 2.93 0 0 0.858</pose>
+        <geometry><box><size>7.26 11.69 5.85</size></box></geometry>
+        <material><ambient>0.25 0.23 0.20 1</ambient><diffuse>0.25 0.23 0.20 1</diffuse></material>
+      </visual>
+      <visual name="building70">
+        <pose>-77.37 -151.68 4.54 0 0 2.462</pose>
+        <geometry><box><size>9.75 10.62 9.08</size></box></geometry>
+        <material><ambient>0.73 0.66 0.72 1</ambient><diffuse>0.73 0.66 0.72 1</diffuse></material>
+      </visual>
+      <visual name="building71">
+        <pose>24.30 -41.37 8.71 0 0 0.109</pose>
+        <geometry><box><size>10.40 11.10 17.41</size></box></geometry>
+        <material><ambient>0.44 0.40 0.37 1</ambient><diffuse>0.44 0.40 0.37 1</diffuse></material>
+      </visual>
+      <visual name="building72">
+        <pose>76.80 -125.34 3.30 0 0 1.837</pose>
+        <geometry><box><size>4.54 4.77 6.60</size></box></geometry>
+        <material><ambient>0.66 0.64 0.47 1</ambient><diffuse>0.66 0.64 0.47 1</diffuse></material>
+      </visual>
+      <visual name="building73">
+        <pose>97.16 53.16 8.37 0 0 2.888</pose>
+        <geometry><box><size>13.55 11.16 16.74</size></box></geometry>
+        <material><ambient>0.37 0.36 0.33 1</ambient><diffuse>0.37 0.36 0.33 1</diffuse></material>
+      </visual>
+      <visual name="building74">
+        <pose>-144.73 100.07 4.49 0 0 0.353</pose>
+        <geometry><box><size>8.68 4.40 8.98</size></box></geometry>
+        <material><ambient>0.21 0.21 0.20 1</ambient><diffuse>0.21 0.21 0.20 1</diffuse></material>
+      </visual>
+      <visual name="building75">
+        <pose>-134.14 14.62 5.45 0 0 1.557</pose>
+        <geometry><box><size>7.40 4.85 10.90</size></box></geometry>
+        <material><ambient>0.39 0.33 0.28 1</ambient><diffuse>0.39 0.33 0.28 1</diffuse></material>
+      </visual>
+      <visual name="building76">
+        <pose>-68.26 -36.21 3.49 0 0 1.516</pose>
+        <geometry><box><size>8.46 7.02 6.99</size></box></geometry>
+        <material><ambient>0.89 0.79 0.64 1</ambient><diffuse>0.89 0.79 0.64 1</diffuse></material>
+      </visual>
+      <visual name="building77">
+        <pose>-159.85 94.14 2.22 0 0 2.385</pose>
+        <geometry><box><size>10.56 12.92 4.44</size></box></geometry>
+        <material><ambient>0.74 0.60 0.56 1</ambient><diffuse>0.74 0.60 0.56 1</diffuse></material>
+      </visual>
+      <visual name="building78">
+        <pose>-52.76 -92.31 2.81 0 0 0.957</pose>
+        <geometry><box><size>6.90 12.65 5.63</size></box></geometry>
+        <material><ambient>0.23 0.19 0.23 1</ambient><diffuse>0.23 0.19 0.23 1</diffuse></material>
+      </visual>
+      <visual name="building79">
+        <pose>-7.80 -73.08 3.43 0 0 2.462</pose>
+        <geometry><box><size>8.80 9.69 6.85</size></box></geometry>
+        <material><ambient>0.51 0.47 0.41 1</ambient><diffuse>0.51 0.47 0.41 1</diffuse></material>
+      </visual>
+      <visual name="building80">
+        <pose>-74.63 1.48 7.45 0 0 0.353</pose>
+        <geometry><box><size>4.13 13.34 14.90</size></box></geometry>
+        <material><ambient>0.83 0.69 0.68 1</ambient><diffuse>0.83 0.69 0.68 1</diffuse></material>
+      </visual>
+      <visual name="building81">
+        <pose>22.86 -147.44 6.20 0 0 1.403</pose>
+        <geometry><box><size>7.66 13.91 12.39</size></box></geometry>
+        <material><ambient>0.80 0.68 0.59 1</ambient><diffuse>0.80 0.68 0.59 1</diffuse></material>
+      </visual>
+      <visual name="building82">
+        <pose>151.59 -125.38 4.92 0 0 2.252</pose>
+        <geometry><box><size>12.03 5.01 9.84</size></box></geometry>
+        <material><ambient>0.34 0.28 0.29 1</ambient><diffuse>0.34 0.28 0.29 1</diffuse></material>
+      </visual>
+      <visual name="building83">
+        <pose>-44.66 29.70 8.81 0 0 0.969</pose>
+        <geometry><box><size>13.33 6.77 17.61</size></box></geometry>
+        <material><ambient>0.80 0.68 0.78 1</ambient><diffuse>0.80 0.68 0.78 1</diffuse></material>
+      </visual>
+      <visual name="building84">
+        <pose>13.03 109.64 8.12 0 0 0.404</pose>
+        <geometry><box><size>6.05 8.61 16.25</size></box></geometry>
+        <material><ambient>0.52 0.43 0.51 1</ambient><diffuse>0.52 0.43 0.51 1</diffuse></material>
+      </visual>
+      <visual name="building85">
+        <pose>7.18 -140.18 7.13 0 0 2.811</pose>
+        <geometry><box><size>9.09 13.38 14.27</size></box></geometry>
+        <material><ambient>0.31 0.25 0.28 1</ambient><diffuse>0.31 0.25 0.28 1</diffuse></material>
+      </visual>
+      <visual name="building86">
+        <pose>-142.38 140.06 4.50 0 0 2.145</pose>
+        <geometry><box><size>11.92 7.64 9.01</size></box></geometry>
+        <material><ambient>0.33 0.29 0.31 1</ambient><diffuse>0.33 0.29 0.31 1</diffuse></material>
+      </visual>
+      <visual name="building87">
+        <pose>-63.14 -110.25 1.76 0 0 1.847</pose>
+        <geometry><box><size>4.68 9.89 3.53</size></box></geometry>
+        <material><ambient>0.75 0.62 0.69 1</ambient><diffuse>0.75 0.62 0.69 1</diffuse></material>
+      </visual>
+      <visual name="building88">
+        <pose>-148.89 -128.45 4.26 0 0 0.272</pose>
+        <geometry><box><size>11.30 9.93 8.52</size></box></geometry>
+        <material><ambient>0.65 0.56 0.57 1</ambient><diffuse>0.65 0.56 0.57 1</diffuse></material>
+      </visual>
+      <visual name="building89">
+        <pose>18.37 -158.03 2.44 0 0 1.595</pose>
+        <geometry><box><size>6.88 12.80 4.88</size></box></geometry>
+        <material><ambient>0.57 0.49 0.54 1</ambient><diffuse>0.57 0.49 0.54 1</diffuse></material>
+      </visual>
+      <visual name="building90">
+        <pose>-106.09 -83.95 6.23 0 0 1.621</pose>
+        <geometry><box><size>9.14 12.64 12.45</size></box></geometry>
+        <material><ambient>0.28 0.27 0.24 1</ambient><diffuse>0.28 0.27 0.24 1</diffuse></material>
+      </visual>
+      <visual name="building91">
+        <pose>-149.13 17.39 2.62 0 0 2.089</pose>
+        <geometry><box><size>9.15 11.44 5.24</size></box></geometry>
+        <material><ambient>0.47 0.41 0.45 1</ambient><diffuse>0.47 0.41 0.45 1</diffuse></material>
+      </visual>
+      <visual name="building92">
+        <pose>-103.92 -164.12 7.00 0 0 1.384</pose>
+        <geometry><box><size>4.13 10.96 13.99</size></box></geometry>
+        <material><ambient>0.50 0.49 0.42 1</ambient><diffuse>0.50 0.49 0.42 1</diffuse></material>
+      </visual>
+      <visual name="building93">
+        <pose>34.80 -187.55 4.07 0 0 2.397</pose>
+        <geometry><box><size>4.58 10.16 8.14</size></box></geometry>
+        <material><ambient>0.75 0.70 0.60 1</ambient><diffuse>0.75 0.70 0.60 1</diffuse></material>
+      </visual>
+      <visual name="building94">
+        <pose>50.44 -190.46 3.94 0 0 0.953</pose>
+        <geometry><box><size>8.99 8.99 7.89</size></box></geometry>
+        <material><ambient>0.45 0.45 0.36 1</ambient><diffuse>0.45 0.45 0.36 1</diffuse></material>
+      </visual>
+      <visual name="building95">
+        <pose>-43.77 170.30 7.75 0 0 0.387</pose>
+        <geometry><box><size>9.58 12.41 15.50</size></box></geometry>
+        <material><ambient>0.72 0.59 0.66 1</ambient><diffuse>0.72 0.59 0.66 1</diffuse></material>
+      </visual>
+      <visual name="building96">
+        <pose>-32.37 104.28 6.79 0 0 2.071</pose>
+        <geometry><box><size>10.18 9.96 13.58</size></box></geometry>
+        <material><ambient>0.29 0.24 0.22 1</ambient><diffuse>0.29 0.24 0.22 1</diffuse></material>
+      </visual>
+      <visual name="building97">
+        <pose>-46.74 156.19 6.92 0 0 1.709</pose>
+        <geometry><box><size>11.50 4.61 13.83</size></box></geometry>
+        <material><ambient>0.26 0.25 0.26 1</ambient><diffuse>0.26 0.25 0.26 1</diffuse></material>
+      </visual>
+      <visual name="building98">
+        <pose>-63.04 -151.40 7.04 0 0 2.616</pose>
+        <geometry><box><size>8.26 13.03 14.08</size></box></geometry>
+        <material><ambient>0.65 0.53 0.63 1</ambient><diffuse>0.65 0.53 0.63 1</diffuse></material>
+      </visual>
+      <visual name="building99">
+        <pose>9.77 52.16 8.92 0 0 1.806</pose>
+        <geometry><box><size>9.31 8.36 17.84</size></box></geometry>
+        <material><ambient>0.22 0.21 0.21 1</ambient><diffuse>0.22 0.21 0.21 1</diffuse></material>
+      </visual>
+      <visual name="building100">
+        <pose>22.87 -102.21 4.16 0 0 0.983</pose>
+        <geometry><box><size>7.37 11.05 8.33</size></box></geometry>
+        <material><ambient>0.39 0.33 0.31 1</ambient><diffuse>0.39 0.33 0.31 1</diffuse></material>
+      </visual>
+      <visual name="building101">
+        <pose>-129.66 183.32 3.58 0 0 1.301</pose>
+        <geometry><box><size>13.16 10.27 7.16</size></box></geometry>
+        <material><ambient>0.32 0.29 0.29 1</ambient><diffuse>0.32 0.29 0.29 1</diffuse></material>
+      </visual>
+      <visual name="building102">
+        <pose>67.60 111.71 6.12 0 0 1.779</pose>
+        <geometry><box><size>11.93 7.86 12.25</size></box></geometry>
+        <material><ambient>0.40 0.36 0.30 1</ambient><diffuse>0.40 0.36 0.30 1</diffuse></material>
+      </visual>
+      <visual name="building103">
+        <pose>70.26 169.25 5.51 0 0 0.972</pose>
+        <geometry><box><size>6.08 12.82 11.03</size></box></geometry>
+        <material><ambient>0.87 0.79 0.77 1</ambient><diffuse>0.87 0.79 0.77 1</diffuse></material>
+      </visual>
+      <visual name="building104">
+        <pose>-151.81 84.23 4.03 0 0 2.222</pose>
+        <geometry><box><size>13.87 5.62 8.06</size></box></geometry>
+        <material><ambient>0.70 0.59 0.65 1</ambient><diffuse>0.70 0.59 0.65 1</diffuse></material>
+      </visual>
+      <visual name="building105">
+        <pose>-22.55 -45.11 6.63 0 0 2.570</pose>
+        <geometry><box><size>9.38 5.18 13.27</size></box></geometry>
+        <material><ambient>0.84 0.69 0.67 1</ambient><diffuse>0.84 0.69 0.67 1</diffuse></material>
+      </visual>
+      <visual name="building106">
+        <pose>-10.55 183.76 5.78 0 0 1.527</pose>
+        <geometry><box><size>6.31 9.48 11.55</size></box></geometry>
+        <material><ambient>0.48 0.43 0.40 1</ambient><diffuse>0.48 0.43 0.40 1</diffuse></material>
+      </visual>
+      <visual name="building107">
+        <pose>-95.91 147.21 7.14 0 0 1.831</pose>
+        <geometry><box><size>10.93 9.66 14.27</size></box></geometry>
+        <material><ambient>0.44 0.44 0.39 1</ambient><diffuse>0.44 0.44 0.39 1</diffuse></material>
+      </visual>
+      <visual name="building108">
+        <pose>184.02 82.50 8.90 0 0 2.413</pose>
+        <geometry><box><size>5.68 5.36 17.80</size></box></geometry>
+        <material><ambient>0.56 0.56 0.49 1</ambient><diffuse>0.56 0.56 0.49 1</diffuse></material>
+      </visual>
+      <visual name="building109">
+        <pose>148.16 131.95 4.22 0 0 0.005</pose>
+        <geometry><box><size>6.49 8.07 8.44</size></box></geometry>
+        <material><ambient>0.25 0.23 0.18 1</ambient><diffuse>0.25 0.23 0.18 1</diffuse></material>
+      </visual>
+      <visual name="building110">
+        <pose>-100.68 -16.94 1.96 0 0 2.197</pose>
+        <geometry><box><size>8.98 10.93 3.91</size></box></geometry>
+        <material><ambient>0.42 0.37 0.36 1</ambient><diffuse>0.42 0.37 0.36 1</diffuse></material>
+      </visual>
+      <visual name="building111">
+        <pose>-57.32 -206.03 4.11 0 0 0.154</pose>
+        <geometry><box><size>12.73 9.46 8.21</size></box></geometry>
+        <material><ambient>0.74 0.60 0.74 1</ambient><diffuse>0.74 0.60 0.74 1</diffuse></material>
+      </visual>
+      <visual name="building112">
+        <pose>58.29 -179.97 5.47 0 0 2.354</pose>
+        <geometry><box><size>10.67 10.05 10.93</size></box></geometry>
+        <material><ambient>0.51 0.43 0.51 1</ambient><diffuse>0.51 0.43 0.51 1</diffuse></material>
+      </visual>
+      <visual name="building113">
+        <pose>153.63 82.75 6.03 0 0 1.634</pose>
+        <geometry><box><size>13.65 8.00 12.07</size></box></geometry>
+        <material><ambient>0.41 0.41 0.36 1</ambient><diffuse>0.41 0.41 0.36 1</diffuse></material>
+      </visual>
+      <visual name="building114">
+        <pose>-52.33 -185.61 1.70 0 0 1.382</pose>
+        <geometry><box><size>4.68 12.22 3.40</size></box></geometry>
+        <material><ambient>0.61 0.52 0.48 1</ambient><diffuse>0.61 0.52 0.48 1</diffuse></material>
+      </visual>
+      <visual name="building115">
+        <pose>13.12 56.67 3.00 0 0 0.806</pose>
+        <geometry><box><size>12.49 11.20 6.00</size></box></geometry>
+        <material><ambient>0.84 0.73 0.71 1</ambient><diffuse>0.84 0.73 0.71 1</diffuse></material>
+      </visual>
+      <visual name="building116">
+        <pose>-21.26 -217.62 4.14 0 0 1.180</pose>
+        <geometry><box><size>9.36 7.72 8.28</size></box></geometry>
+        <material><ambient>0.54 0.49 0.51 1</ambient><diffuse>0.54 0.49 0.51 1</diffuse></material>
+      </visual>
+      <visual name="building117">
+        <pose>-153.37 -114.70 6.16 0 0 0.669</pose>
+        <geometry><box><size>6.43 8.23 12.33</size></box></geometry>
+        <material><ambient>0.48 0.44 0.43 1</ambient><diffuse>0.48 0.44 0.43 1</diffuse></material>
+      </visual>
+      <visual name="building118">
+        <pose>-5.35 186.51 2.07 0 0 2.519</pose>
+        <geometry><box><size>13.04 7.46 4.14</size></box></geometry>
+        <material><ambient>0.72 0.62 0.62 1</ambient><diffuse>0.72 0.62 0.62 1</diffuse></material>
+      </visual>
+      <visual name="building119">
+        <pose>173.41 79.55 6.29 0 0 3.063</pose>
+        <geometry><box><size>13.09 5.00 12.58</size></box></geometry>
+        <material><ambient>0.35 0.29 0.33 1</ambient><diffuse>0.35 0.29 0.33 1</diffuse></material>
+      </visual>
+      <visual name="building120">
+        <pose>8.74 216.88 3.32 0 0 2.998</pose>
+        <geometry><box><size>6.39 4.90 6.63</size></box></geometry>
+        <material><ambient>0.85 0.77 0.63 1</ambient><diffuse>0.85 0.77 0.63 1</diffuse></material>
+      </visual>
+      <visual name="building121">
+        <pose>-61.83 -0.84 5.32 0 0 1.630</pose>
+        <geometry><box><size>9.61 10.15 10.64</size></box></geometry>
+        <material><ambient>0.36 0.32 0.28 1</ambient><diffuse>0.36 0.32 0.28 1</diffuse></material>
+      </visual>
+      <visual name="building122">
+        <pose>88.55 -67.47 6.05 0 0 2.349</pose>
+        <geometry><box><size>12.99 4.56 12.10</size></box></geometry>
+        <material><ambient>0.48 0.48 0.34 1</ambient><diffuse>0.48 0.48 0.34 1</diffuse></material>
+      </visual>
+      <visual name="building123">
+        <pose>19.54 57.44 5.93 0 0 0.998</pose>
+        <geometry><box><size>8.11 13.05 11.86</size></box></geometry>
+        <material><ambient>0.31 0.27 0.25 1</ambient><diffuse>0.31 0.27 0.25 1</diffuse></material>
+      </visual>
+      <visual name="building124">
+        <pose>-9.81 -85.91 5.75 0 0 0.840</pose>
+        <geometry><box><size>4.62 5.68 11.50</size></box></geometry>
+        <material><ambient>0.70 0.59 0.56 1</ambient><diffuse>0.70 0.59 0.56 1</diffuse></material>
+      </visual>
+      <visual name="building125">
+        <pose>-159.65 140.93 8.22 0 0 2.512</pose>
+        <geometry><box><size>5.61 8.51 16.44</size></box></geometry>
+        <material><ambient>0.51 0.45 0.36 1</ambient><diffuse>0.51 0.45 0.36 1</diffuse></material>
+      </visual>
+      <visual name="building126">
+        <pose>71.63 -95.55 3.94 0 0 2.214</pose>
+        <geometry><box><size>11.62 13.81 7.88</size></box></geometry>
+        <material><ambient>0.88 0.85 0.86 1</ambient><diffuse>0.88 0.85 0.86 1</diffuse></material>
+      </visual>
+      <visual name="building127">
+        <pose>142.88 -89.80 6.01 0 0 2.871</pose>
+        <geometry><box><size>10.53 8.17 12.02</size></box></geometry>
+        <material><ambient>0.77 0.66 0.62 1</ambient><diffuse>0.77 0.66 0.62 1</diffuse></material>
+      </visual>
+      <visual name="building128">
+        <pose>54.43 144.25 7.99 0 0 1.904</pose>
+        <geometry><box><size>5.86 6.37 15.98</size></box></geometry>
+        <material><ambient>0.43 0.34 0.40 1</ambient><diffuse>0.43 0.34 0.40 1</diffuse></material>
+      </visual>
+      <visual name="building129">
+        <pose>-103.01 -100.19 3.96 0 0 2.167</pose>
+        <geometry><box><size>12.49 5.43 7.93</size></box></geometry>
+        <material><ambient>0.72 0.71 0.53 1</ambient><diffuse>0.72 0.71 0.53 1</diffuse></material>
+      </visual>
+      <visual name="building130">
+        <pose>-126.21 -11.89 6.77 0 0 2.955</pose>
+        <geometry><box><size>4.85 7.80 13.53</size></box></geometry>
+        <material><ambient>0.41 0.40 0.32 1</ambient><diffuse>0.41 0.40 0.32 1</diffuse></material>
+      </visual>
+      <visual name="building131">
+        <pose>-103.82 -43.44 1.60 0 0 0.093</pose>
+        <geometry><box><size>9.11 5.30 3.19</size></box></geometry>
+        <material><ambient>0.72 0.61 0.54 1</ambient><diffuse>0.72 0.61 0.54 1</diffuse></material>
+      </visual>
+      <visual name="building132">
+        <pose>154.28 134.74 3.28 0 0 0.552</pose>
+        <geometry><box><size>8.55 11.69 6.56</size></box></geometry>
+        <material><ambient>0.50 0.46 0.43 1</ambient><diffuse>0.50 0.46 0.43 1</diffuse></material>
+      </visual>
+      <visual name="building133">
+        <pose>-126.64 127.36 2.79 0 0 0.599</pose>
+        <geometry><box><size>4.55 11.89 5.58</size></box></geometry>
+        <material><ambient>0.57 0.51 0.48 1</ambient><diffuse>0.57 0.51 0.48 1</diffuse></material>
+      </visual>
+      <visual name="building134">
+        <pose>7.23 -114.87 4.71 0 0 2.343</pose>
+        <geometry><box><size>13.06 10.98 9.41</size></box></geometry>
+        <material><ambient>0.87 0.82 0.81 1</ambient><diffuse>0.87 0.82 0.81 1</diffuse></material>
+      </visual>
+      <visual name="building135">
+        <pose>-7.11 -47.55 4.55 0 0 2.574</pose>
+        <geometry><box><size>11.81 10.16 9.10</size></box></geometry>
+        <material><ambient>0.84 0.68 0.68 1</ambient><diffuse>0.84 0.68 0.68 1</diffuse></material>
+      </visual>
+      <visual name="building136">
+        <pose>75.17 -28.69 4.43 0 0 0.087</pose>
+        <geometry><box><size>7.52 11.44 8.85</size></box></geometry>
+        <material><ambient>0.25 0.24 0.21 1</ambient><diffuse>0.25 0.24 0.21 1</diffuse></material>
+      </visual>
+      <visual name="building137">
+        <pose>31.67 -37.71 2.71 0 0 2.942</pose>
+        <geometry><box><size>12.85 9.70 5.43</size></box></geometry>
+        <material><ambient>0.85 0.71 0.68 1</ambient><diffuse>0.85 0.71 0.68 1</diffuse></material>
+      </visual>
+      <visual name="building138">
+        <pose>-59.91 -183.22 6.44 0 0 1.344</pose>
+        <geometry><box><size>8.08 8.83 12.88</size></box></geometry>
+        <material><ambient>0.46 0.41 0.41 1</ambient><diffuse>0.46 0.41 0.41 1</diffuse></material>
+      </visual>
+      <visual name="building139">
+        <pose>16.24 -222.12 4.48 0 0 1.702</pose>
+        <geometry><box><size>12.90 6.06 8.97</size></box></geometry>
+        <material><ambient>0.47 0.41 0.33 1</ambient><diffuse>0.47 0.41 0.33 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

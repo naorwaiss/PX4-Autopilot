@@ -77,15 +77,16 @@ if (gz-transport_FOUND)
     add_subdirectory(generic_motor)
     add_subdirectory(buoyancy)
     add_subdirectory(spacecraft_thruster)
+    add_subdirectory(mono_camera)
 
     # Add an alias target for each plugin
     if (TARGET GstCameraSystem)
         add_custom_target(px4_gz_plugins ALL DEPENDS 
 	# OpticalFlowSystem 
-	MovingPlatformController TemplatePlugin GenericMotorModelPlugin BuoyancySystemPlugin GstCameraSystem SpacecraftThrusterModelPlugin)
+	MovingPlatformController TemplatePlugin GenericMotorModelPlugin BuoyancySystemPlugin GstCameraSystem SpacecraftThrusterModelPlugin MonoCameraSystem)
     else()
         add_custom_target(px4_gz_plugins ALL DEPENDS 
 	# OpticalFlowSystem 
-	MovingPlatformController TemplatePlugin GenericMotorModelPlugin BuoyancySystemPlugin SpacecraftThrusterModelPlugin)
+	MovingPlatformController TemplatePlugin GenericMotorModelPlugin BuoyancySystemPlugin SpacecraftThrusterModelPlugin MonoCameraSystem)
     endif()
 endif()
